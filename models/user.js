@@ -1,0 +1,17 @@
+
+const { required } = require("joi");
+const mongoose=require("mongoose");
+const Schema=mongoose.Schema;
+
+const passportLocalMongoose = require("passport-local-mongoose").default;
+
+const UserSchema=new Schema({
+  email:{
+    type:String,
+    required:true,
+  },
+});
+console.log(typeof passportLocalMongoose);
+
+UserSchema.plugin(passportLocalMongoose);
+module.exports=mongoose.model("User",UserSchema);

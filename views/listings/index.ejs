@@ -1,0 +1,95 @@
+<% layout("/layouts/boilerplate") %>
+<!-- ICON MENU -->
+<div class="lux-bar">
+
+  <div class="lux-icons">
+    <button class="lux-item active">
+      <i class="fas fa-fire"></i>
+      <span>Trending</span>
+    </button>
+    <button class="lux-item">
+      <i class="fas fa-bed"></i>
+      <span>Rooms</span>
+    </button>
+    <button class="lux-item">
+      <i class="fas fa-landmark"></i>
+      <span>Iconic</span>
+    </button>
+    <button class="lux-item">
+      <i class="fas fa-mountain"></i>
+      <span>Mountains</span>
+    </button>
+    <button class="lux-item">
+      <i class="fas fa-chess-rook"></i>
+      <span>Castles</span>
+    </button>
+    <button class="lux-item">
+      <i class="fas fa-water"></i>
+      <span>Pools</span>
+    </button>
+    <button class="lux-item">
+      <i class="fas fa-campground"></i>
+      <span>Camping</span>
+    </button>
+    <button class="lux-item">
+      <i class="fas fa-tractor"></i>
+      <span>Farms</span>
+    </button>
+    <button class="lux-item">
+      <i class="fas fa-snowflake"></i>
+      <span>Arctic</span>
+    </button>
+  </div>
+
+  <div class="lux-tax">
+    <span>Display total after taxes</span>
+    <label class="lux-switch">
+      <input type="checkbox" id="tax-switch">
+      <span></span>
+    </label>
+  </div>
+
+</div>
+
+
+    <div class="row row-cols-lg-5 row-cols-md-2 row-cols-sm-1 mt-3">
+        <% for(let listing of allListings){ %>
+          <a href="/listings/<%= listing._id %>" class="listing-link">
+            <div class="card col listing-card">
+                <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 11rem;">
+
+                <div class="wishlist-heart">
+                  <i class="fa-regular fa-heart"></i>
+                </div>
+                
+
+                <div class="guest-badge">Guest favourite</div>
+                <div class="card-body">
+                  <p class="card-text">
+                   <b> <%= listing.title %></b>
+                    <br>
+                    &#8377; <%= listing.price ? Number(listing.price).toLocaleString("en-IN") : "0" %> /night
+                    <i class="text-info"> &nbsp; &nbsp;+18% GST</i>
+
+                  </p>
+                </div>
+              </div>
+            </a>
+              <% } %> 
+    </div>
+     
+    <script>
+      let textSwitch=document.getElementById("tax-switch");
+      textSwitch.addEventListener("click",()=>{
+        let taxtInfo=document.getElementsByClassName("text-info");
+          for(info of taxtInfo){
+            if(info.style.display != "inline"){
+              info.style.display="inline";
+            }else{
+              info.style.display="none";
+            }
+           
+          }
+      })
+    </script>
+  
